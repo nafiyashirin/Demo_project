@@ -1,0 +1,62 @@
+{% extends 'dashboard.html' %}
+
+{% block content %}
+    <!-- <script>
+        function handleFilter(){
+            courseIdInput = document.getElementById("course_id");
+            filterType = document.getElementById("filterType").value;
+
+            if(filterType === "cid"){
+                courseIdInput.style.display = "block";  
+            } else {
+                courseIdInput.style.display = "none";
+            }
+        }
+    </script> -->
+
+
+   
+        <h1>Course List</h1>
+
+        <!-- <div class="container">
+            <form action="{% url 'view-courses' %}" method="GET">
+                <select name="filter" id="filterType" onchange="handleFilter()">
+                    <option value="">Select Filter Type</option>
+                    <option value="all"> All Courses </option>
+                    <option value="cid"> Get Course By ID </option>
+                    <option value="price"> Filter By Price </option>
+                </select>
+
+                <div>
+            
+                    <input type="number" placeholder="Enter Course ID" id="course_id"  name="course_id"> 
+                    <button type="submit">Get Course</button>
+                </div>
+            </form>
+        </div> -->
+        
+        
+        {% if course_list or course %} 
+            <table border="1" cellpadding="15" cellspacing="10">
+                <tr>
+                    <th>  course Id </th>
+                    <th>Course Name</th>
+                </tr>
+               {% if course_list %}
+                 {% for course in course_list %}
+                <tr>
+                    <td> {{ course.id }} </td>
+                    <td> {{ course.title }} </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                 <tr>
+                    <td> {{ course.id }} </td>
+                    <td> {{ course.course_name }} </td>
+                </tr>
+               {% endif %}
+        
+            </table>
+            {% endif %}
+         
+  {% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'dashboard.html' %}
+
+{% block content %}
+  
+
+
+   
+        <h1>Menotor List</h1>
+
+        <form action="{% url 'update-mentor-status' %}" method="post">
+            
+            {% csrf_token %}
+      
+            <table border="1" cellpadding="15" cellspacing="10">
+                <tr>
+                    <th> ID </th>
+                    <th> Name</th>
+                    <th> User Name </th>
+                    <th> Mail Id </th>
+                    <th> Status </th>
+                </tr>
+              
+                 {% for mentor in mentors %}
+                <tr>
+                    <td> {{ mentor.id }} </td>
+                    <td> {{ mentor.first_name }} </td>
+                     <td> {{ mentor.username }} </td>
+                      <td> {{ mentor.email }} </td>
+                      {% if mentor.is_active %}
+                      <td> <p style="color: green;font-weight: bold;"> Active</p></td>
+                       <td> <button type="submit" style="background-color: brown; color: white;">Deactivate</button> </td>
+                       {% else %}
+                        <td> <p style="color: red;font-weight: bold;"> In-Active</p></td>
+                       <td> <button type="submit" style="background-color: green; color: white;">Activate</button> </td>
+                       {% endif %}
+                       <input type="hidden" name="mentor_id" value="{{mentor.id}}">
+                </tr>
+                {% endfor %}
+            
+              
+        
+            </table>
+            </form>
+
+         
+  {% endblock %}

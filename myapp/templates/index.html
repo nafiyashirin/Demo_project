@@ -1,0 +1,31 @@
+{% extends 'dashboard.html' %}
+
+{% block content %}
+<!-- <div class="container"> -->
+    <h2>Add Course</h2>
+
+    <form method="post" action="{% url 'save-course' %}">
+        {% csrf_token %}
+        <label for="course_name">Course Title</label>
+        <input type="text" id="course_name" name="title" required>
+        <br> <br>
+        <label for="course_description">Course Description</label>
+        <input type="text" id="course_description" name="description" required>
+
+        <button type="submit">Add Course</button>
+    </form>
+
+    <!-- <div class="link">
+        <a href="{% url 'view-courses' %}">View Courses</a>
+    </div> -->
+<!-- </div> -->
+
+<div>
+    {% if message %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endif %}
+</div>
+
+{% endblock %}
